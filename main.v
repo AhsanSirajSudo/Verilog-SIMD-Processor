@@ -1,5 +1,8 @@
 module counter(reset, clock, PC, j_True, j_offset);    // Module for clock and reset
 
+// This sets the inital value of PC to 0 through reset, after that, it checks whether a j-Type instruction is executed
+// If yes, we add the address offset to PC, if no, we increment PC by 1
+
     input reset, clock, j_True;  // Inputs clock and reset
     input signed [7:0] j_offset; // 8 bit jump offset value, signed to supposed forward and backward jumps
     output reg [7:0] PC;    // Output 7 bit PC
@@ -26,6 +29,8 @@ endmodule
 
 module ReadOnlyMemory(PC, instruction);  // Initialize module for ROM
 
+// We use this Memory to store our instructions, whenever PC changes, we assign the instruction value to ROM at that address
+
     input [7:0] PC; // Input 8 bit PC
     output reg [23:0] instruction;  // Output 24 bit read instruction
 
@@ -46,9 +51,12 @@ module ReadOnlyMemory(PC, instruction);  // Initialize module for ROM
 
 endmodule
 
+
 module InstructionRegister(instruction, clock, IR_write, instruction_out);  
-// Initialize IR module, we use this to temporarily hold the instruction value 
-// while the processor is decoding another instruction, so meanwhile PC can increment and load another instruction value
+
+// Initialize IR module. It temporarily stores the current instruction
+// while the processor decodes and executes it. The PC and ROM can
+// prepare the next instruction without changing the instruction in IR.
 
     input [23:0] instruction;   // Input the 24 bit instruction from ROM
     input clock, IR_write;  // Input clock and IR_write as action signals
